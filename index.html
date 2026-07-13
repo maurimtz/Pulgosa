@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>La PULGOSA ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --space-bg: #0b0d17;
+            --space-gradient: linear-gradient(180deg, #0b0d17 0%, #1c1e2f 100%);
+            --card-glass: rgba(255, 255, 255, 0.08);
+            --text-white: #ffffff;
+            --accent-blue: #4facfe;
+            --accent-pink: #ff7675;
+        }
+
+        /* Reset crítico para iOS */
+        * { 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; 
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Evita el rebote de página en iPhone */
+            background-color: var(--space-bg);
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--space-gradient);
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            /* Padding seguro para el Notch/Dynamic Island */
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        #particles-js {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            background: var(--card-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px 25px;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            text-align: center;
+            width: 90%;
+            max-width: 340px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            z-index: 10;
+            position: relative;
+            /* Animación de entrada suave */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: emerge 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes emerge {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { 
+            color: var(--text-white); 
+            font-size: clamp(1.4rem, 5vw, 1.8rem); 
+            margin-bottom: 12px; 
+            font-weight: 700; 
+            letter-spacing: -0.5px;
+        }
+
+        p { 
+            color: rgba(255,255,255,0.8); 
+            line-height: 1.5; 
+            font-size: 0.95rem; 
+            margin-bottom: 15px; 
+        }
+
+        .status-badge {
+            background: rgba(79, 172, 254, 0.15);
+            color: var(--accent-blue);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border: 1px solid rgba(79, 172, 254, 0.2);
+        }
+
+        .btn-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s, opacity 0.2s;
+            touch-action: none; /* Crucial para el botón que huye */
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #0b0d17;
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        #noBtn {
+            background: rgba(255, 118, 117, 0.1);
+            color: var(--accent-pink);
+            border: 1px solid rgba(255, 118, 117, 0.3);
+            z-index: 1000;
+        }
+
+        .hidden { display: none !important; }
+        
+        /* Ajuste para pantallas muy pequeñas (iPhone 9 / SE) */
+        @media (max-height: 667px) {
+            .container { padding: 25px 20px; }
+            h1 { font-size: 1.3rem; }
+            p { font-size: 0.85rem; }
+            .btn-wrapper { margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="particles-js"></canvas>
+
+<div class="container" id="mainCard">
+    <div class="status-badge">Te hice esta pagina con mucho cariño y esfuerzo...</div>
+    <h1>¡Hola, Pulgosa! ✨</h1>
+    <p>Como ya no me saludas y te vi con cara de hambre.</p>
+    <p>Te gustaría que bajamos a cenar... ¿Qué dices? yo invito c: </p>
+    
+    <div class="btn-wrapper">
+        <button id="yesBtn">¡Acepto! 😊</button>
+        <button id="noBtn">No, cierra el papoi 😒</button>
+    </div>
+</div>
+
+<div class="container hidden" id="successCard">
+    <div style="font-size: 50px; margin-bottom: 10px;">✨</div>
+    <h1>¡Orale pues necia!</h1>
+    <p><b>Ya quedaste Pulgosa.</b></p>
+    <p>Avisame para que bajemos</p>
+</div>
+
+<script>
+    const TELEGRAM_TOKEN = '8615633709:AAFqDJOUkcX5U7gKk3bG9_bZmgKZWg3Okmo'; 
+    const CHAT_ID = '1572796277';         
+
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const mainCard = document.getElementById('mainCard');
+    const successCard = document.getElementById('successCard');
+    const particlesCanvas = document.getElementById('particles-js');
+
+    let intentosIgnorar = 0;
+    let yaNotificadoInicio = false;
+
+    async function notifyTelegram(msg) {
+        const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(msg)}`;
+        try { fetch(url); } catch (e) {}
+    }
+
+    const moveButton = (e) => {
+        if (e) e.preventDefault();
+        intentosIgnorar++;
+
+        if (!yaNotificadoInicio) {
+            notifyTelegram("👀 La Pulgosa está en la web y empezó a mover el botón NO.");
+            yaNotificadoInicio = true;
+        }
+        
+        noBtn.style.position = 'fixed';
+        const margin = 50;
+        const maxX = window.innerWidth - noBtn.offsetWidth - margin;
+        const maxY = window.innerHeight - noBtn.offsetHeight - margin;
+        
+        const randomX = Math.max(margin, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(margin, Math.floor(Math.random() * maxY));
+        
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+        noBtn.style.transition = '0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    };
+
+    noBtn.addEventListener('touchstart', moveButton, {passive: false});
+    noBtn.addEventListener('mouseover', moveButton);
+
+    yesBtn.addEventListener('click', () => {
+        const fecha = new Date().toLocaleString('es-MX');
+        notifyTelegram(`✅ ¡SÍ ACEPTO! ❤️\nLa Pulgosa confirmó.\nIntentos en que le das hueva: ${intentosIgnorar}`);
+
+        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        mainCard.classList.add('hidden');
+        successCard.classList.remove('hidden');
+        noBtn.classList.add('hidden');
+    });
+
+    // --- Sistema de Partículas ---
+    const ctx = particlesCanvas.getContext('2d');
+    let stars = [];
+
+    function setup() {
+        particlesCanvas.width = window.innerWidth;
+        particlesCanvas.height = window.innerHeight;
+        stars = Array.from({length: 80}, () => ({
+            x: Math.random() * particlesCanvas.width,
+            y: Math.random() * particlesCanvas.height,
+            size: Math.random() * 1.5,
+            opacity: Math.random(),
+            speed: Math.random() * 0.2 + 0.1
+        }));
+    }
+
+    function loop() {
+        ctx.clearRect(0,0, particlesCanvas.width, particlesCanvas.height);
+        stars.forEach(s => {
+            s.y -= s.speed;
+            if (s.y < 0) s.y = particlesCanvas.height;
+            ctx.fillStyle = `rgba(255,255,255,${s.opacity})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+            ctx.fill();
+        });
+        requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', setup);
+    setup();
+    loop();
+</script>
+</body>
+</html>
